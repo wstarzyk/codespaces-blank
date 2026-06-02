@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comic Run List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-card">
+        <p class="eyebrow">Comic Vine + SheetDB</p>
+        <h1>Comic Run List</h1>
+        <p class="lead">
+          Search for comics, add them to your run list, and check them off when you buy them.
+        </p>
+        <div class="search-box">
+          <input id="searchInput" type="text" placeholder="Search by title or issue name" />
+          <input id="yearInput" type="number" min="1900" max="2100" placeholder="Year (optional)" />
+          <input id="listNameInput" type="text" value="Main Run List" placeholder="List name" />
+          <select id="limitSelect" aria-label="Number of results to fetch">
+            <option value="10">10 results</option>
+            <option value="25">25 results</option>
+            <option value="50">50 results</option>
+            <option value="100" selected>100 results</option>
+          </select>
+          <button id="searchButton">Search</button>
+        </div>
+        <p id="statusText" class="status-text">Ready to search for your next pick-up.</p>
+      </section>
+
+      <section class="panel-grid">
+        <article class="panel results-panel">
+          <div class="panel-header">
+            <h2>Search results</h2>
+            <span>Cover art and issue details from Comic Vine</span>
+          </div>
+          <div id="results" class="card-grid"></div>
+        </article>
+
+        <article class="panel list-panel">
+          <div class="panel-header">
+            <h2>Run list</h2>
+            <span>Books you still want to grab</span>
+          </div>
+          <div id="runList" class="stack"></div>
+        </article>
+
+        <article class="panel bought-panel">
+          <div class="panel-header">
+            <h2>Checked off</h2>
+            <span>Titles you already picked up</span>
+          </div>
+          <div id="boughtList" class="stack"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
